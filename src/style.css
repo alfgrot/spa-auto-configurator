@@ -1,0 +1,108 @@
+/* ===== ФОН СТРАНИЦЫ ===== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+
+  background-image:
+    linear-gradient(
+      rgba(10, 20, 30, 0.85),
+      rgba(10, 20, 30, 0.85)
+    ),
+    url('/background.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* ===== ОБЛАСТЬ КОНТЕНТА ===== */
+.page-wrapper {
+  padding: 60px 20px;
+}
+
+/* ===== КАРТОЧКА ===== */
+.app-container {
+  background: linear-gradient(
+    180deg,
+    #f8fafc,
+    #eef2f7
+  );
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== ШАПКА ===== */
+.app-header {
+  text-align: center;
+  padding: 24px;
+  margin-bottom: 32px;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    90deg,
+    #1e3a8a,
+    #2563eb
+  );
+  color: #ffffff;
+}
+
+.app-brand {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.app-subtitle {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* ===== ТАБЛИЦЫ ===== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  margin-bottom: 32px;
+}
+
+.table th,
+.table td {
+  border: 1px solid #d1d5db;
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+
+/* ===== ШАПКА ТАБЛИЦ ===== */
+.table thead th {
+  background: linear-gradient(
+    90deg,
+    #e0e7ff,
+    #c7d2fe
+  );
+  color: #111827;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ===== СТРОКИ ===== */
+.table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.table tbody tr:hover {
+  background-color: #eef2ff;
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+  font-size: 14px;
+}
+
+/* ===== КАТАЛОГ ===== */
+.catalog-title {
+  margin-top: 40px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
