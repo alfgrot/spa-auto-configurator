@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { usePartsStore } from '@/stores/parts'
 import type { Part } from '@/models/Part'
+import { calculateTotal } from '@/utils/calculations'
 
 const props = defineProps<{
   part: Part
@@ -10,9 +11,7 @@ const props = defineProps<{
 
 const store = usePartsStore()
 
-const rowTotal = computed(() => {
-  return props.part.basePrice * props.part.quantity
-})
+const total = computed(() => calculateTotal(props.part))
 
 function inc() {
   props.part.quantity++
@@ -55,9 +54,7 @@ function addChild() {
       {{ part.name }}
     </td>
 
-    <td>
-      {{ part.basePrice }}
-    </td>
+    <td>{{ part.basePrice }}</td>
 
     <td>
       <button @click="dec">−</button>
@@ -65,8 +62,9 @@ function addChild() {
       <button @click="inc">+</button>
     </td>
 
+    <!-- ВАЖНО: общая стоимость с дочерними -->
     <td>
-      {{ rowTotal }}
+      {{ total }}
     </td>
 
     <td>

@@ -9,14 +9,14 @@ export const usePartsStore = defineStore('parts', {
       {
         id: id++,
         name: 'Кузов',
-        basePrice: 50000,
+        basePrice: 11000,
         quantity: 1,
         children: [
           {
             id: id++,
             name: 'Двери',
-            basePrice: 0,
-            quantity: 1,
+            basePrice: 11000,
+            quantity: 3,
             children: [
               {
                 id: id++,
@@ -28,7 +28,7 @@ export const usePartsStore = defineStore('parts', {
               {
                 id: id++,
                 name: 'Ручка',
-                basePrice: 5000,
+                basePrice: 6000,
                 quantity: 6,
                 children: []
               }
@@ -39,7 +39,7 @@ export const usePartsStore = defineStore('parts', {
       {
         id: id++,
         name: 'Двигатель',
-        basePrice: 50000,
+        basePrice: 12000,
         quantity: 1,
         children: [
           {
