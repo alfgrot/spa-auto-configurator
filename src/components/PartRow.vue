@@ -1,84 +1,85 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { usePartsStore } from '@/stores/parts'
+import type { Part } from '@/models/Part'
+
+const props = defineProps<{
+  part: Part
+  level: number
+}>()
+
+const store = usePartsStore()
+
+const rowTotal = computed(() => {
+  return props.part.basePrice * props.part.quantity
+})
+
+function inc() {
+  props.part.quantity++
+}
+
+function dec() {
+  if (props.part.quantity > 1) {
+    props.part.quantity--
+  }
+}
+
+function remove() {
+  store.removePart(store.parts, props.part.id)
+}
+
+function edit() {
+  const name = prompt('Название детали', props.part.name)
+  const price = prompt('Базовая цена', String(props.part.basePrice))
+
+  if (name !== null) props.part.name = name
+  if (price !== null) props.part.basePrice = Number(price) || 0
+}
+
+function addChild() {
+  if (!props.part.children) props.part.children = []
+
+  props.part.children.push({
+    id: Date.now(),
+    name: 'Новая деталь',
+    basePrice: 0,
+    quantity: 1,
+    children: []
+  })
+}
+</script>
+
 <template>
   <tr>
-    <!-- Название -->
-    <td :style="{ paddingLeft: `${level * 20}px` }">
+    <td :style="{ paddingLeft: level * 20 + 'px' }">
       {{ part.name }}
     </td>
 
-    <!-- Цена -->
-    <td>{{ price }}</td>
-
-    <!-- Количество (ТОЛЬКО ЧИСЛО) -->
-    <td class="text-center">
-      {{ part.quantity }}
+    <td>
+      {{ part.basePrice }}
     </td>
 
-    <!-- Стоимость -->
-    <td>{{ total }}</td>
+    <td>
+      <button @click="dec">−</button>
+      {{ part.quantity }}
+      <button @click="inc">+</button>
+    </td>
 
-    <!-- Действия -->
-    <td class="text-center">
-      <button
-        class="btn btn-sm btn-outline-success me-1"
-        @click="increase"
-      >
-        +
-      </button>
+    <td>
+      {{ rowTotal }}
+    </td>
 
-      <button
-        class="btn btn-sm btn-outline-danger"
-        @click="decrease"
-      >
-        −
-      </button>
+    <td>
+      <button @click="addChild">➕</button>
+      <button @click="edit">✏</button>
+      <button @click="remove">🗑</button>
     </td>
   </tr>
 
-  <PartRow
-    v-for="child in part.children"
-    :key="child.id"
-    :part="child"
-    :level="level + 1"
-  />
+  <template v-for="child in part.children" :key="child.id">
+    <PartRow
+      :part="child"
+      :level="level + 1"
+    />
+  </template>
 </template>
-
-<script lang="ts">
-import { defineComponent, computed } from 'vue'
-import type { Part } from '@/models/Part'
-import { calculatePrice, calculateTotal } from '@/utils/calculations'
-
-export default defineComponent({
-  name: 'PartRow',
-  props: {
-    part: {
-      type: Object as () => Part,
-      required: true
-    },
-    level: {
-      type: Number,
-      required: true
-    }
-  },
-  setup(props) {
-    const price = computed(() => calculatePrice(props.part))
-    const total = computed(() => calculateTotal(props.part))
-
-    function increase() {
-      props.part.quantity++
-    }
-
-    function decrease() {
-      if (props.part.quantity > 0) {
-        props.part.quantity--
-      }
-    }
-
-    return {
-      price,
-      total,
-      increase,
-      decrease
-    }
-  }
-})
-</script>

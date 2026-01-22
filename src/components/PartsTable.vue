@@ -1,5 +1,12 @@
+<script setup lang="ts">
+import { usePartsStore } from '@/stores/parts'
+import PartRow from './PartRow.vue'
+
+const store = usePartsStore()
+</script>
+
 <template>
-  <table class="table table-bordered">
+  <table class="parts-table">
     <thead>
       <tr>
         <th>Деталь</th>
@@ -9,6 +16,7 @@
         <th>Действия</th>
       </tr>
     </thead>
+
     <tbody>
       <PartRow
         v-for="part in store.parts"
@@ -20,9 +28,20 @@
   </table>
 </template>
 
-<script setup lang="ts">
-import { usePartsStore } from '@/stores/parts'
-import PartRow from './PartRow.vue'
+<style scoped>
+.parts-table {
+  width: 100%;
+  border-collapse: collapse;
+}
 
-const store = usePartsStore()
-</script>
+.parts-table th,
+.parts-table td {
+  border: 2px solid #9ca3af;
+  padding: 6px 8px;
+}
+
+.parts-table th {
+  background: #e5e7eb;
+  text-align: left;
+}
+</style>

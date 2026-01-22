@@ -1,63 +1,81 @@
 import { defineStore } from 'pinia'
 import type { Part } from '@/models/Part'
 
+let id = 1
+
 export const usePartsStore = defineStore('parts', {
   state: () => ({
     parts: [
       {
-        id: 1,
+        id: id++,
         name: 'Кузов',
-        price: 11000,     // базовая цена
+        basePrice: 50000,
         quantity: 1,
         children: [
           {
-            id: 2,
-            name: 'Дверь',
-            price: 0,
-            quantity: 2,
+            id: id++,
+            name: 'Двери',
+            basePrice: 0,
+            quantity: 1,
             children: [
               {
-                id: 3,
+                id: id++,
                 name: 'Замок',
-                price: 5000,
-                quantity: 1
+                basePrice: 5000,
+                quantity: 4,
+                children: []
               },
               {
-                id: 4,
+                id: id++,
                 name: 'Ручка',
-                price: 6000,
-                quantity: 1
-              },
-              {
-                id: 5,
-                name: 'Стекло',
-                price: 5000,
-                quantity: 0
-              },
+                basePrice: 5000,
+                quantity: 6,
+                children: []
+              }
             ]
           }
         ]
       },
       {
-        id: 6,
+        id: id++,
         name: 'Двигатель',
-        price: 12000,    // базовая цена
+        basePrice: 50000,
         quantity: 1,
         children: [
           {
-            id: 7,
-            name: 'Поршень',
-            price: 10000,
-            quantity: 5
+            id: id++,
+            name: 'Поршни',
+            basePrice: 10000,
+            quantity: 5,
+            children: []
           },
           {
-            id: 8,
-            name: 'Кольцо',
-            price: 2000,
-            quantity: 3
+            id: id++,
+            name: 'Кольца',
+            basePrice: 2000,
+            quantity: 3,
+            children: []
           }
         ]
       }
     ] as Part[]
-  })
+  }),
+
+  actions: {
+    removePart(parts: Part[], id: number): boolean {
+      const index = parts.findIndex(p => p.id === id)
+      if (index !== -1) {
+        parts.splice(index, 1)
+        return true
+      }
+
+      for (const p of parts) {
+        if (p.children && this.removePart(p.children, id)) {
+          return true
+        }
+      }
+
+      return false
+    }
+  }
 })

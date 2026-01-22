@@ -1,31 +1,43 @@
 import { defineStore } from 'pinia'
 import type { Part } from '@/models/Part'
 
+interface CatalogItem {
+  name: string
+  basePrice: number
+}
+
+let catalogId = 5000
+
 export const useCatalogStore = defineStore('catalog', {
   state: () => ({
     catalog: [
-      { name: 'Стекло', price: 3000 },
-      { name: 'Замок', price: 5000 },
-      { name: 'Ручка', price: 6000 },
-      { name: 'Поршень', price: 10000 },
-      { name: 'Кольцо', price: 2000 }
-    ]
+      { name: 'Стекло', basePrice: 3000 },
+      { name: 'Замок', basePrice: 5000 },
+      { name: 'Ручка', basePrice: 6000 },
+      { name: 'Поршень', basePrice: 10000 },
+      { name: 'Кольцо', basePrice: 2000 }
+    ] as CatalogItem[]
   }),
 
   actions: {
-    addToParent(parent: Part, item: { name: string; price: number }) {
-      if (!parent.children) parent.children = []
+    addToParent(parent: Part, item: CatalogItem) {
+      if (!parent.children) {
+        parent.children = []
+      }
 
-      const existing = parent.children.find(c => c.name === item.name)
+      const existing = parent.children.find(
+        c => c.name === item.name
+      )
 
       if (existing) {
-        existing.quantity++
+        existing.quantity = Number(existing.quantity) + 1
       } else {
         parent.children.push({
-          id: Date.now(),
+          id: ++catalogId,
           name: item.name,
-          price: item.price,
-          quantity: 1
+          basePrice: item.basePrice,
+          quantity: 1,
+          children: []
         })
       }
     }
